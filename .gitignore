@@ -1,0 +1,12 @@
+/BGM/
+/generated-packs/
+/.gradle/
+/build/
+/run/
+/.idea/
+/.kotlin/
+*.iml
+*.mp3
+*.ogg
+*.wav
+*.flac
