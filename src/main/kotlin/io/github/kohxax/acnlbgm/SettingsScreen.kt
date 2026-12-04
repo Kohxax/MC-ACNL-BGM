@@ -4,14 +4,11 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.screens.Screen
-import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 
 internal class SettingsScreen(private val parent: Screen, private val page: Int = 0) :
     Screen(Component.literal("ACNL BGM")) {
-    val fromTitle = parent is TitleScreen
-
     override fun init() {
         val client = Minecraft.getInstance()
         val dimensions = linkedSetOf("minecraft:overworld", "minecraft:the_nether", "minecraft:the_end")

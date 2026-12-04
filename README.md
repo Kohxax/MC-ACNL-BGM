@@ -5,7 +5,7 @@ Minecraft Java Edition 26.3 向けのクライアント専用 Fabric mod です�
 ## 導入
 
 1. Minecraft 26.3 に Fabric Loader、Fabric API、Fabric Language Kotlin と mod の JAR を導入します。
-2. 手元の MP3 を `BGM/sunny`、`BGM/rainy`、`BGM/snowy` に入れます。ファイル名の形式は `001 - 1 AM.mp3` または `001 - 1 AM - Rainy.mp3` です。メインテーマは `BGM/title` に MP3 を1曲入れます。
+2. 手元の MP3 を `BGM/sunny`、`BGM/rainy`、`BGM/snowy` に入れます。ファイル名の形式は `001 - 1 AM.mp3` または `001 - 1 AM - Rainy.mp3` です。`BGM/title` にはメインテーマと、ワールド選択用の `002 - Loading the Game (Isabelle).mp3` を入れます。Loading がない場合は、ワールド選択でもメインテーマが流れます。
 3. Python、PyMusicLooper、FFmpeg を用意し、`pymusiclooper` と `ffmpeg` に PATH を通します。手元のバニラBGMを音量の基準にして、次のコマンドを実行します。
 
    ```sh

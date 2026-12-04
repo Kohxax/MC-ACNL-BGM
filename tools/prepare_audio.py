@@ -39,10 +39,13 @@ def tracks(root, standard_labels):
             yield key, path
 
     themes = sorted((root / "title").glob("*.mp3"))
-    if len(themes) > 1:
-        raise ValueError("BGM/title must contain at most one MP3")
-    if themes:
-        yield "title", themes[0]
+    menu_tracks = {}
+    for path in themes:
+        key = "loading" if path.name.startswith("002 - ") else "title"
+        if key in menu_tracks:
+            raise ValueError(f"Duplicate menu track: {path.name}")
+        menu_tracks[key] = path
+    yield from menu_tracks.items()
 
 
 def loudness(path, trim):
@@ -112,7 +115,7 @@ def main():
                         measured, peak = loudness(pcm, trim)
                         if not math.isfinite(measured) or not math.isfinite(peak):
                             raise ValueError("The loop must contain audible music")
-                        target = title_reference if key == "title" else reference
+                        target = title_reference if "/" not in key else reference
                         gain = min(target - measured, -1.5 - peak)
                         run("ffmpeg", "-v", "error", "-y", "-i", str(pcm),
                             "-af", f"{trim}volume={gain:.3f}dB", "-c:a", "libvorbis", "-q:a", "6",
