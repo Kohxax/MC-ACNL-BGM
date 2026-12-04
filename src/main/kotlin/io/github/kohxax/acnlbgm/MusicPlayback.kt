@@ -2,7 +2,7 @@ package io.github.kohxax.acnlbgm
 
 import java.time.LocalTime
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
+import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.resources.sounds.AbstractSoundInstance
 import net.minecraft.client.resources.sounds.SoundInstance
@@ -82,10 +82,7 @@ object MusicPlayback {
             lastLevel = null
             val screen = client.gui.screen()
             if (!Settings.title || screen == null) return null
-            if (screen is SelectWorldScreen) {
-                available(client, "loading")?.let { return it }
-            }
-            return available(client, "title")
+            return available(client, if (screen is TitleScreen) "title" else "loading")
         }
         val player = client.player ?: return null
         val dimension = level.dimension().identifier().toString()

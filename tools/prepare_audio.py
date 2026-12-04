@@ -78,6 +78,11 @@ def loop_filter(pcm, override):
     return f"atrim=start_sample={start}:end_sample={end},asetpts=PTS-STARTPTS,"
 
 
+def title_filter():
+    trim_silence = "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.05"
+    return f"{trim_silence},areverse,{trim_silence},areverse,asetpts=PTS-STARTPTS,"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "BGM")
@@ -111,7 +116,10 @@ def main():
                     try:
                         run("ffmpeg", "-v", "error", "-y", "-i", str(source), "-vn",
                             "-ar", "48000", "-c:a", "pcm_s16le", str(pcm))
-                        trim = loop_filter(pcm, overrides.get(key))
+                        if key == "title" and key not in overrides:
+                            trim = title_filter()
+                        else:
+                            trim = loop_filter(pcm, overrides.get(key))
                         measured, peak = loudness(pcm, trim)
                         if not math.isfinite(measured) or not math.isfinite(peak):
                             raise ValueError("The loop must contain audible music")
