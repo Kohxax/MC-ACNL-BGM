@@ -21,7 +21,7 @@ def run(*command):
     return result
 
 
-def tracks(root, standard_labels):
+def tracks(root):
     for weather in ("sunny", "rainy", "snowy"):
         seen = set()
         for path in sorted((root / weather).glob("*.mp3")):
@@ -30,8 +30,6 @@ def tracks(root, standard_labels):
                 raise ValueError(f"Unrecognized track name: {path.name}")
             hour = int(match[1])
             pm = match[2] == "PM"
-            if hour == 12 and not standard_labels:
-                pm = not pm
             key = f"{weather}/{hour % 12 + 12 * pm:02d}"
             if key in seen:
                 raise ValueError(f"Duplicate track: {key}")
@@ -86,7 +84,7 @@ def title_filter():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "BGM")
-    parser.add_argument("--standard-12-hour-labels", action="store_true")
+    parser.add_argument("--standard-12-hour-labels", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--loops", type=Path, help="JSON mapping track IDs to [start, end] at 48 kHz")
     parser.add_argument("--reference", type=Path, required=True, help="Local vanilla gameplay BGM")
     parser.add_argument("--title-reference", type=Path, help="Local vanilla title BGM")
@@ -94,7 +92,7 @@ def main():
 
     try:
         overrides = json.loads(args.loops.read_text(encoding="utf-8")) if args.loops else {}
-        sources = list(tracks(args.input, args.standard_12_hour_labels))
+        sources = list(tracks(args.input))
         if not sources:
             raise ValueError(f"No tracks found under {args.input}")
         reference, _ = loudness(args.reference, "")
